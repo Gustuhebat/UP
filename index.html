@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kado Ucapan Wisuda Simple</title>
+  <style>
+    body{margin:0;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f3f4f6}
+    .page{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+    .page.active{display:flex}
+    h1{color:#1e293b}
+    button{padding:10px 20px;margin-top:20px;border:none;border-radius:8px;cursor:pointer;font-size:16px;background:#2563eb;color:white}
+    img{max-width:90%;border-radius:12px;margin-top:20px;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+    .caption{margin-top:10px;font-size:16px;color:#374151}
+  </style>
+</head>
+<body>
+  <!-- Halaman 1 -->
+  <div id="page1" class="page active">
+    <h1>🎓 Selamat Sudah UP! 🎉</h1>
+    <p>Salsabilla Mutia.(OTW)S.M</p>
+    <button onclick="goToPage(2)">Lihat Kejutan</button>
+  </div>
+
+  <!-- Halaman 2 -->
+  <div id="page2" class="page">
+    <h1>Nih Sesuai Janji!</h1>
+    <button onclick="showImage()">🎁 Klik untuk melihat</button>
+    <div id="imageBox"></div>
+    <button onclick="goToPage(1)" style="background:#6b7280">⬅ Kembali</button>
+  </div>
+
+  <script>
+    function goToPage(num){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('page'+num).classList.add('active');
+    }
+
+    function showImage(){
+      const imgBox = document.getElementById('imageBox');
+      if(!imgBox.querySelector('img')){
+        const img = document.createElement('img');
+        img.src = "picture 1.png";
+        img.alt = "Nih Sesuai Request";
+        imgBox.appendChild(img);
+
+        const caption = document.createElement('div');
+        caption.className = 'caption';
+        caption.textContent = "Selamat Lanjut Bab 4-5, Nyoh Ayam Warna Warni Warna Ungu!";
+        imgBox.appendChild(caption);
+      }
+    }
+  </script>
+</body>
+</html>
